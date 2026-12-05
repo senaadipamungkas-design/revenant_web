@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Revenant Studio – Commission & Queue</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;600&display=swap">
+<style>
+:root{--bg:#0d0c0f;--card:#17151c;--card2:#1e1b25;--tx:#ece7df;--mut:#9a9387;--gold:#c2a15f;--red:#a02335;--ok:#6fae85;--bd:#2c2832;color-scheme:dark;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#0d0c0fee;z-index:10}
+.serif,h1,h2,h3,.logo{font-family:Cinzel,Georgia,"Times New Roman",serif}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:radial-gradient(900px 500px at 10% -5%,#4a101c88,transparent 60%),radial-gradient(700px 500px at 100% 40%,#c2a15f22,transparent 60%),radial-gradient(800px 500px at 30% 110%,#2a1a3a99,transparent 60%)}
+.bg::after{content:"";position:absolute;inset:0;opacity:.18;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.sigil{position:absolute;right:-180px;top:80px;width:620px;height:620px;opacity:.12;animation:spin 140s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.fade{animation:fade .45s ease both}
+@media (prefers-reduced-motion:reduce){.sigil{animation:none}.fade{animation:none}}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:#0d0c0fe6;backdrop-filter:blur(8px);border-bottom:1px solid var(--bd)}
+nav{max-width:1040px;margin:auto;display:flex;align-items:center;gap:2px;padding:10px 16px;flex-wrap:wrap}
+.logo{font-weight:700;letter-spacing:3px;margin-right:auto;color:var(--gold);font-size:17px}
+nav a{color:var(--mut);text-decoration:none;padding:6px 11px;font-size:13px;letter-spacing:1px;text-transform:uppercase}
+nav a.on,nav a:hover{color:var(--tx)}nav a.on{box-shadow:inset 0 -2px var(--gold)}
+nav a.cta{border:1px solid var(--gold);color:var(--gold);margin-left:8px}nav a.cta:hover{background:var(--gold);color:#111}
+main{max-width:1040px;margin:auto;padding:28px 16px 40px;min-height:70vh}
+h1{font-size:clamp(2.2rem,8vw,4.6rem);line-height:1.05;margin:.1em 0;letter-spacing:4px}h2{font-size:1.5rem;letter-spacing:2px;margin:28px 0 14px}h3{margin:0 0 6px}
+.hero{padding:50px 0 30px}.eyebrow{color:var(--gold);letter-spacing:6px;text-transform:uppercase;font-size:12px;margin:0}
+.hero h1{background:linear-gradient(180deg,#fff,#b9ab8c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.orn{height:1px;width:220px;margin:18px 0;background:linear-gradient(90deg,var(--gold),transparent);position:relative}
+.orn::before{content:"◆";position:absolute;left:0;top:-9px;color:var(--gold);font-size:12px;background:var(--bg);padding-right:8px}
+.tagl{font:italic 1.3rem Cinzel,Georgia,serif;color:var(--gold);margin:0 0 8px}
+.btn{display:inline-block;border:1px solid var(--gold);background:var(--gold);color:#16120a;padding:10px 22px;font:600 13px Inter,sans-serif;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;text-decoration:none}
+.btn:hover{filter:brightness(1.1)}.btn.sec{background:transparent;color:var(--tx);border-color:#5a5448}.btn.red{background:var(--red);border-color:var(--red);color:#fff}.btn.sm{padding:5px 10px;font-size:11px}.btn:disabled{opacity:.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--bd);padding:16px}
+.svc{padding:0;overflow:hidden;display:flex;flex-direction:column}.svc .art{height:110px;display:grid;place-items:center;font-size:42px;background:radial-gradient(circle at 30% 20%,#a0233555,transparent 60%),linear-gradient(135deg,#1b1822,#2a2130);border-bottom:1px solid var(--bd)}
+.svc .in{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}.svc p{margin:0;color:var(--mut);font-size:13px;flex:1}
+.mut{color:var(--mut)}small.mut{font-size:12px;letter-spacing:.5px}
+label{display:block;font-weight:600;margin:16px 0 6px;font-size:13px;letter-spacing:.5px}label i{color:var(--mut);font-weight:400}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--bd);background:#0f0e13;color:var(--tx);font:inherit}
+input:focus,select:focus,textarea:focus{outline:1px solid var(--gold)}textarea{min-height:120px;resize:vertical}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{border:1px solid var(--bd);background:#0f0e13;color:var(--mut);padding:7px 14px;cursor:pointer;font:inherit;font-size:13px}.chip.on{border-color:var(--gold);color:var(--gold);background:#c2a15f14}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:600px){.two{grid-template-columns:1fr}}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:8px 0;font-weight:400;font-size:13px;color:var(--mut)}.chk input{width:auto;margin-top:4px}
+.tag{display:inline-block;padding:1px 9px;font-size:11px;letter-spacing:1px;text-transform:uppercase;border:1px solid currentColor;white-space:nowrap}
+.tag.n{color:var(--mut)}.tag.w{color:var(--gold)}.tag.p{color:#e0566a}.tag.c{color:var(--ok)}.tag.x{color:#6b6660}
+.bar{height:6px;background:#2a2630;overflow:hidden;margin:8px 0 2px}.bar span{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--gold));transition:width .5s}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}@media(max-width:860px){.cols{grid-template-columns:1fr}}
+.cols h3{color:var(--gold);letter-spacing:2px;font-size:1rem;border-bottom:1px solid var(--bd);padding-bottom:8px;margin-bottom:10px}
+.q{margin-bottom:10px}.q b{display:block}.num{float:right;font:700 1.4rem Cinzel,serif;color:#5a5448}
+.msg{padding:14px;border:1px solid var(--bd);background:var(--card);margin:12px 0}
+.wrap{overflow-x:auto;border:1px solid var(--bd)}table{border-collapse:collapse;width:100%;min-width:760px;background:var(--card)}
+th,td{padding:9px 11px;border-bottom:1px solid var(--bd);text-align:left;font-size:13px;vertical-align:top}th{color:var(--gold);font-weight:600;letter-spacing:1px;font-size:11px;text-transform:uppercase;white-space:nowrap}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}.row input,.row select{width:auto;max-width:240px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--bd);margin:14px 0}.tabs button{background:none;border:0;color:var(--mut);padding:9px 16px;cursor:pointer;font:600 12px Inter,sans-serif;letter-spacing:1.5px;text-transform:uppercase}.tabs button.on{color:var(--gold);box-shadow:inset 0 -2px var(--gold)}
+.kpi b{display:block;font:700 1.35rem Cinzel,serif;margin-top:4px}
+.pre{white-space:pre-wrap;background:#0f0e13;border:1px solid var(--bd);padding:10px;margin:4px 0 10px}
+.chart{display:flex;gap:10px;align-items:flex-end;height:130px;margin-top:10px}.chart div{flex:1;text-align:center;font-size:11px;color:var(--mut);display:flex;flex-direction:column;justify-content:flex-end;height:100%}.chart i{display:block;background:linear-gradient(0deg,var(--red),var(--gold));min-height:2px;margin-bottom:4px}
+.tl{list-style:none;padding:0;margin:12px 0}.tl li{padding:6px 0 6px 26px;position:relative;color:var(--mut)}.tl li::before{content:"";position:absolute;left:4px;top:12px;width:10px;height:10px;border:1px solid var(--mut);transform:rotate(45deg)}.tl li.d{color:var(--tx)}.tl li.d::before{background:var(--gold);border-color:var(--gold)}.tl li.a{color:var(--gold);font-weight:600}
+footer{border-top:1px solid var(--bd);padding:26px 16px;text-align:center;color:var(--mut);font-size:13px}footer .logo{display:block;margin-bottom:8px}footer a{color:var(--mut);margin:0 8px;text-decoration:none}footer a:hover{color:var(--gold)}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><svg class="sigil" viewBox="0 0 200 200" fill="none" stroke="#c2a15f" stroke-width=".5"><circle cx="100" cy="100" r="95"/><circle cx="100" cy="100" r="80"/><circle cx="100" cy="100" r="50"/><path d="M100 5L100 195M5 100L195 100M33 33L167 167M167 33L33 167"/><path d="M100 20L170 100L100 180L30 100Z"/></svg></div>
+<header><nav>
+<div class="logo">REVENANT</div>
+<a href="#home" data-p="home">Home</a><a href="#services" data-p="services">Services</a><a href="#order" data-p="order">Order</a><a href="#queue" data-p="queue">Queue</a><a href="#track" data-p="track">Track</a><a href="#about" data-p="about">About</a><a href="#admin" data-p="admin">Admin</a>
+<a class="cta" href="#order">Commission Now</a>
+</nav></header>
+<main id="app"></main>
+<footer><span class="logo">REVENANT STUDIO</span><div><a href="#services">Services</a><a href="#order">Order</a><a href="#queue">Queue</a><a href="#track">Track</a><a href="#about">About</a></div><p>Prices are discussed directly with each client. © Revenant Studio</p></footer>
+
+<script>
+const SV=[["Full Illustration","🎨","A complete artwork from concept to final render."],["Sketch Only","✏️","A clean concept sketch of your idea."],["Rendering Only","🖌️","Colour and shading for your existing line art."],["Cutting","✂️","A clean cut-out of your character or asset."],["Line Art","✒️","Crisp, confident inked lines."],["Splash Art","💥","Dramatic, high-impact key art."],["Eyebanner","🖼️","Banners and headers for streams and profiles."],["Background","🏞️","Atmospheric environments and scenery."]];
+const S=["Pending Review","Waiting for Payment","Waiting List","In Progress","Revision","Completed","Cancelled"];
+const ST=["Order Received","Payment Confirmed","Sketching","Line Art","Coloring / Rendering","Final Review","Completed"];
+const $=id=>document.getElementById(id),app=$("app");
+let db=null,isAdmin=false,queue=[],orders=[],target=0,tab="over",openId=null,delArm=null,lastOrder=null,selSv=[],cur="",tk={no:"",em:"",res:null},F={q:"",s:""};
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=n=>"Rp "+Math.round(n||0).toLocaleString("id-ID");
+const fmtD=d=>{if(!d)return"-";const p=d.split("-");return p.length==3?p[2]+"/"+p[1]+"/"+p[0]:d};
+const ini=n=>n.trim().split(/\s+/).map(w=>w[0].toUpperCase()).join(".")+".";
+const grp=s=>s==="Pending Review"?"n":s==="Waiting List"||s==="Waiting for Payment"?"w":s==="In Progress"||s==="Revision"?"p":s==="Completed"?"c":"x";
+const tagH=s=>`<span class="tag ${grp(s)}">${s}</span>`;
+const page=()=>{const h=(location.hash||"#home").slice(1);return["home","services","order","queue","track","about","admin"].includes(h)?h:"home"};
+async function sha(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s.trim().toLowerCase()));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+const byPos=(a,b)=>(a.pos||a.createdAt)-(b.pos||b.createdAt);
+const pct=q=>grp(q.status)==="c"?100:grp(q.status)==="p"?Math.round((q.stage||0)/6*100):0;
+
+/* ---------- PUBLIC VIEWS ---------- */
+function vHome(){
+  const p=queue.filter(q=>grp(q.status)==="p").length,w=queue.filter(q=>grp(q.status)==="w").length;
+  return `<section class="hero"><p class="eyebrow">Illustration Studio</p><h1>REVENANT<br>STUDIO</h1><div class="orn"></div>
+  <p class="tagl">Bringing Imagination Into Existence.</p>
+  <p class="mut" style="max-width:520px">An illustration studio for characters, key art, banners and worlds. Choose a service, send your brief, and follow your commission from sketch to final piece.</p>
+  <div style="margin-top:22px"><a class="btn" href="#services">Explore Services</a> <a class="btn sec" href="#order">Start Your Order</a></div></section>
+  <div class="grid"><div class="card kpi"><small class="mut">IN PROGRESS</small><b>${p}</b></div><div class="card kpi"><small class="mut">WAITING LIST</small><b>${w}</b></div><div class="card kpi"><small class="mut">SERVICES</small><b>${SV.length}</b></div></div>`;
+}
+function vServices(){
+  return `<h2>Services</h2><p class="mut">Pricing is never fixed here. We agree on it together through chat after your request.</p><div class="grid">${SV.map(s=>`<div class="card svc"><div class="art">${s[1]}</div><div class="in"><h3>${s[0]}</h3><p>${s[2]}</p><button class="btn sm" data-sv="${s[0]}">Order This Service</button></div></div>`).join("")}</div>`;
+}
+function vOrder(){
+  if(lastOrder)return `<h2>Request Received ✓</h2><div class="msg">Your commission request has been successfully submitted. Revenant Studio will review your request and contact you soon.<br><br>Your order number: <b class="serif" style="color:var(--gold);font-size:1.3rem">${esc(lastOrder)}</b><br><small class="mut">Keep this number. Use it with your email on the Track page.</small></div><a class="btn" href="#track">Track My Order</a> <button class="btn sec" data-again>New Request</button>`;
+  return `<h2>Commission Request</h2><form id="f" onsubmit="return false" class="card">
+  <div class="two"><div><label>Client Name *</label><input id="n" maxlength="80"></div><div><label>Email Address *</label><input id="em" type="email" maxlength="120"></div>
+  <div><label>Discord Username <i>(optional)</i></label><input id="dc" maxlength="60"></div><div><label>Other Contact <i>(optional)</i></label><input id="ct" maxlength="80" placeholder="WhatsApp / Instagram"></div></div>
+  <label>Service * <i>(you can choose more than one)</i></label><div class="chips">${SV.map(s=>`<button type="button" class="chip${selSv.includes(s[0])?" on":""}" data-chip="${s[0]}">${s[1]} ${s[0]}</button>`).join("")}</div>
+  <label>Project Brief *</label><textarea id="b" maxlength="3000" placeholder="Describe your project, concept, references, character details, preferred style, and other important information..."></textarea>
+  <label>Reference Links <i>(image URLs or folders, one per line)</i></label><textarea id="rf" style="min-height:70px" maxlength="1000"></textarea>
+  <div class="two"><div><label>Deadline *</label><input id="d" type="date"><small class="mut">The studio will confirm the deadline with you.</small></div>
+  <div><label>Agreed Price (Rp) <i>(optional)</i></label><input id="hg" type="number" min="0" step="1000" inputmode="numeric" placeholder="Leave empty if not agreed yet"></div></div>
+  <label>Additional Notes <i>(optional)</i></label><textarea id="nt" style="min-height:70px" maxlength="1000"></textarea>
+  <label class="chk"><input type="checkbox" id="tm"><span>I understand that submitting a request does not mean the order is accepted, that price and details will be confirmed with the studio, and that the deadline is an estimate until approved by the studio.</span></label>
+  <div id="err" style="color:#e0566a;margin:8px 0"></div><button class="btn" id="go">Submit Commission Request</button></form>`;
+}
+function vQueue(){
+  const L=g=>queue.filter(q=>grp(q.status)===g).sort(byPos);
+  const col=(t,list,num)=>`<div><h3>${t} (${list.length})</h3>${list.length?list.map((q,i)=>`<div class="card q">${num?`<span class="num">${i+1}</span>`:""}<b>${esc(q.who)}</b><small class="mut">${esc((q.services||[]).join(", "))}</small><div style="margin-top:6px">${tagH(q.status)}</div><div class="bar"><span style="width:${pct(q)}%"></span></div><small class="mut">${pct(q)}% · Target ${fmtD(q.deadline)}</small></div>`).join(""):'<div class="msg mut">Empty.</div>'}</div>`;
+  return `<h2>Commission Queue</h2>${db?"":'<div class="msg">Connecting…</div>'}<div class="cols">${col("Waiting List",L("w"),true)}${col("In Progress",L("p"),false)}${col("Completed",L("c").slice(-8).reverse(),false)}</div>`;
+}
+function vTrack(){
+  let r="";
+  if(tk.res==="no")r='<div class="msg">No order found. Check your order number and email.</div>';
+  else if(tk.res){const q=tk.res,g=grp(q.status);r=`<div class="card" style="margin-top:14px"><b class="serif" style="color:var(--gold)">${esc(q.no)}</b> ${tagH(q.status)}<p class="mut">${esc((q.services||[]).join(", "))} · Deadline ${fmtD(q.deadline)}</p><div class="bar"><span style="width:${pct(q)}%"></span></div><small class="mut">${pct(q)}% complete</small>
+  <ul class="tl">${ST.map((s,i)=>`<li class="${g==="c"||i<(q.stage||0)?"d":i===(q.stage||0)?"a":""}">${s}</li>`).join("")}</ul>${q.note?`<div class="pre"><b>Update from the studio</b><br>${esc(q.note)}</div>`:""}</div>`}
+  return `<h2>Track Your Order</h2><div class="card"><div class="two"><div><label>Order Number</label><input id="tn" value="${esc(tk.no)}" placeholder="RVN-250101-AB12"></div><div><label>Email</label><input id="te" type="email" value="${esc(tk.em)}"></div></div><div style="margin-top:14px"><button class="btn" id="tgo">Check Status</button></div></div>${r}`;
+}
+const vAbout=()=>`<h2>About Revenant Studio</h2><div class="card"><p>Revenant Studio is an illustration studio focused on characters, key art, banners and atmospheric backgrounds. Every commission is discussed personally, priced fairly through conversation, and tracked openly so you always know where your piece stands.</p><p class="mut">Vision: to bring imagination back to life, one illustration at a time.</p></div>`;
+
+/* ---------- ADMIN ---------- */
+function stats(){
+  const live=orders.filter(o=>o.status!=="Cancelled"),paid=live.filter(o=>o.payment==="Paid"),now=new Date(),mk=d=>d.getFullYear()+"-"+d.getMonth();
+  const tot=paid.reduce((a,o)=>a+(+o.price||0),0),mon=paid.filter(o=>mk(new Date(o.paidAt||o.createdAt))===mk(now)).reduce((a,o)=>a+(+o.price||0),0);
+  const unp=live.filter(o=>o.payment!=="Paid"&&o.status!=="Pending Review").reduce((a,o)=>a+(+o.price||0),0);
+  const months=[];for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);months.push({l:d.toLocaleDateString("en",{month:"short"}),v:paid.filter(o=>mk(new Date(o.paidAt||o.createdAt))===mk(d)).reduce((a,o)=>a+(+o.price||0),0)})}
+  return{tot,mon,unp,months,c:g=>orders.filter(o=>grp(o.status)===g).length};
+}
+function aOver(){
+  const s=stats(),p=target>0?Math.min(100,Math.round(s.mon/target*100)):0,mx=Math.max(1,...s.months.map(m=>m.v));
+  const k=(l,v,c)=>`<div class="card kpi"><small class="mut">${l}</small><b${c?` style="color:${c}"`:""}>${v}</b></div>`;
+  return `<div class="grid">${k("TOTAL ORDERS",orders.length)}${k("PENDING REVIEW",s.c("n"))}${k("WAITING LIST",s.c("w"))}${k("IN PROGRESS",s.c("p"))}${k("COMPLETED",s.c("c"))}${k("TOTAL REVENUE (PAID)",money(s.tot),"var(--ok)")}${k("REVENUE THIS MONTH",money(s.mon),"var(--gold)")}${k("UNPAID",money(s.unp),"#e0566a")}</div>
+  <h2>Monthly Revenue Target</h2><div class="card"><div class="two"><div><label style="margin-top:0">Target this month (Rp)</label><input id="tg" type="number" min="0" step="100000" value="${target||""}"></div><div><small class="mut">REMAINING</small><b class="serif" style="display:block;font-size:1.35rem">${money(Math.max(0,target-s.mon))}</b></div></div>
+  <div class="bar"><span style="width:${p}%"></span></div><small class="mut">${target>0?p+"% of target reached":"Set a target to see progress"}</small>
+  <div class="chart">${s.months.map(m=>`<div><i style="height:${Math.round(m.v/mx*100)}%"></i>${m.l}</div>`).join("")}</div></div>`;
+}
+function tbl(){
+  const l=orders.slice().sort((a,b)=>b.createdAt-a.createdAt).filter(o=>(!F.s||o.status===F.s)&&(!F.q||(o.no+o.name+o.email+(o.discord||"")+(o.services||[]).join()).toLowerCase().includes(F.q.toLowerCase())));
+  return l.length?`<div class="wrap"><table><tr><th>Order</th><th>Client</th><th>Services</th><th>Deadline</th><th>Price</th><th>Payment</th><th>Status</th><th></th></tr>${l.map(o=>`<tr><td>${esc(o.no)}<br><small class="mut">${new Date(o.createdAt).toLocaleDateString("en-GB")}</small></td><td>${esc(o.name)}<br><small class="mut">${esc(o.email)}${o.discord?" · "+esc(o.discord):""}</small></td><td>${esc((o.services||[]).join(", "))}</td><td>${fmtD(o.deadline)}</td><td>${o.price?money(o.price):"-"}</td><td>${o.payment}</td><td>${tagH(o.status)}</td><td><button class="btn sec sm" data-open="${o.id}">Detail</button></td></tr>`).join("")}</table></div>`:'<div class="msg mut">No orders.</div>';
+}
+function detail(o){
+  const sel=(id,arr,v)=>`<select id="${id}">${arr.map((x,i)=>`<option value="${typeof v==="number"?i:x}"${(typeof v==="number"?i===v:x===v)?" selected":""}>${x}</option>`).join("")}</select>`;
+  return `<div class="card" style="margin:14px 0;border-color:var(--gold)"><h3>${esc(o.no)} · ${esc(o.name)}</h3><p class="mut">${esc(o.email)} · ${esc(o.discord||"-")} · ${esc(o.contact||"-")}</p><p><b>Services:</b> ${esc((o.services||[]).join(", "))}</p>
+  <b>Brief</b><div class="pre">${esc(o.brief)}</div>${o.refs?`<b>References</b><div class="pre">${esc(o.refs)}</div>`:""}${o.notes?`<b>Client notes</b><div class="pre">${esc(o.notes)}</div>`:""}
+  <div class="two"><div><label>Order Status</label>${sel("d-st",S,o.status)}</div><div><label>Timeline Stage</label>${sel("d-sg",ST,o.stage||0)}</div>
+  <div><label>Payment</label>${sel("d-pay",["Unpaid","Paid"],o.payment)}</div><div><label>Agreed Price (Rp)</label><input id="d-pr" type="number" min="0" step="1000" value="${o.price||""}"></div>
+  <div><label>Deadline</label><input id="d-dl" type="date" value="${esc(o.deadline)}"></div><div></div>
+  <div><label>Note for client (visible on Track page)</label><textarea id="d-cn">${esc(o.clientNote)}</textarea></div><div><label>Internal note (private)</label><textarea id="d-in">${esc(o.internal)}</textarea></div></div>
+  <div class="row"><button class="btn" data-save="${o.id}">Save</button><button class="btn sec" data-set="${o.id}|Waiting for Payment">Accept</button><button class="btn sec" data-set="${o.id}|Cancelled">Reject</button><button class="btn red" data-del="${o.id}">${delArm===o.id?"Confirm delete":"Delete"}</button><button class="btn sec" data-close>Close</button></div></div>`;
+}
+function aOrders(){
+  const o=orders.find(x=>x.id===openId);
+  return `<div class="row"><input id="fq" placeholder="Search name, email, order…" value="${esc(F.q)}"><select id="fs"><option value="">All statuses</option>${S.map(s=>`<option${F.s===s?" selected":""}>${s}</option>`).join("")}</select><button class="btn sec sm" id="csv">Export CSV</button></div>${o?detail(o):""}<div id="tbl">${tbl()}</div>`;
+}
+const qlist=()=>orders.filter(o=>["w","p"].includes(grp(o.status))).sort(byPos);
+function aQueue(){
+  const l=qlist();
+  return `<p class="mut">Reorder the queue with the arrows. Order here is the order shown publicly.</p>${l.length?`<div class="wrap"><table><tr><th>#</th><th>Order</th><th>Client</th><th>Services</th><th>Deadline</th><th>Status</th><th>Move</th><th>Actions</th></tr>${l.map((o,i)=>`<tr><td>${i+1}</td><td>${esc(o.no)}</td><td>${esc(o.name)}</td><td>${esc((o.services||[]).join(", "))}</td><td>${fmtD(o.deadline)}</td><td>${tagH(o.status)}</td><td><button class="btn sec sm" data-mv="${o.id}|-1">↑</button> <button class="btn sec sm" data-mv="${o.id}|1">↓</button></td><td><button class="btn sec sm" data-set="${o.id}|Waiting List">Waiting</button> <button class="btn sec sm" data-set="${o.id}|In Progress">Start</button> <button class="btn sm" data-set="${o.id}|Completed">Done</button></td></tr>`).join("")}</table></div>`:'<div class="msg mut">Queue is empty. Accept a request and set its status to Waiting List.</div>'}`;
+}
+function aClients(){
+  const m={};orders.forEach(o=>{const k=o.email.toLowerCase();(m[k]=m[k]||{name:o.name,email:o.email,contact:[o.discord,o.contact].filter(Boolean).join(" · "),n:0,t:0,h:[]});m[k].n++;m[k].h.push(o.no);if(o.payment==="Paid"&&o.status!=="Cancelled")m[k].t+=+o.price||0});
+  const l=Object.values(m).sort((a,b)=>b.n-a.n);
+  return l.length?`<div class="wrap"><table><tr><th>Client</th><th>Contact</th><th>Orders</th><th>Total paid</th><th>History</th></tr>${l.map(c=>`<tr><td>${esc(c.name)}<br><small class="mut">${esc(c.email)}</small></td><td>${esc(c.contact||"-")}</td><td>${c.n}</td><td>${money(c.t)}</td><td>${esc(c.h.join(", "))}</td></tr>`).join("")}</table></div>`:'<div class="msg mut">No clients yet.</div>';
+}
+function vAdmin(){
+  if(!isAdmin)return '<h2>Admin</h2><div class="msg">This area is for the studio owner only. Sign in with the owner account to manage orders.</div>';
+  const T=[["over","Overview"],["orders","Orders"],["queue","Queue"],["clients","Clients"]];
+  return `<h2>Admin Dashboard</h2><div class="tabs">${T.map(t=>`<button class="${tab===t[0]?"on":""}" data-tab="${t[0]}">${t[1]}</button>`).join("")}</div>${{over:aOver,orders:aOrders,queue:aQueue,clients:aClients}[tab]()}`;
+}
+
+/* ---------- RENDER ---------- */
+function render(){
+  const p=page();
+  document.querySelectorAll("nav a[data-p]").forEach(a=>a.classList.toggle("on",a.dataset.p===p));
+  if(p!==cur){cur=p;if(p!=="order")lastOrder=null;app.classList.remove("fade");void app.offsetWidth;app.classList.add("fade");app.innerHTML="";window.scrollTo(0,0)}
+  if(p==="order"){if(!$("f")||lastOrder!==null&&!$("f")){app.innerHTML=vOrder()}else if(!$("f"))app.innerHTML=vOrder();
+    const d=$("d");if(d)d.min=new Date().toISOString().slice(0,10);return}
+  app.innerHTML={home:vHome,services:vServices,queue:vQueue,track:vTrack,about:vAbout,admin:vAdmin}[p]();
+}
+const typing=()=>document.activeElement&&document.activeElement.matches("input,textarea,select");
+
+/* ---------- ACTIONS ---------- */
+async function submitOrder(){
+  const e=$("err"),g=$("go"),v={name:$("n").value.trim(),email:$("em").value.trim(),discord:$("dc").value.trim(),contact:$("ct").value.trim(),brief:$("b").value.trim(),refs:$("rf").value.trim(),deadline:$("d").value,price:Math.max(0,+$("hg").value||0),notes:$("nt").value.trim()};
+  if(!v.name||!v.email||!v.brief||!v.deadline||!selSv.length){e.textContent="Please complete name, email, service, brief and deadline.";return}
+  if(!/^\S+@\S+\.\S+$/.test(v.email)){e.textContent="Please enter a valid email address.";return}
+  if(!$("tm").checked){e.textContent="Please agree to the terms to continue.";return}
+  if(!db){e.textContent="Storage is not available. Open this page from the shared link and sign in.";return}
+  g.disabled=true;e.textContent="";
+  const now=Date.now(),dt=new Date(),no="RVN-"+String(dt.getFullYear()).slice(2)+String(dt.getMonth()+1).padStart(2,"0")+String(dt.getDate()).padStart(2,"0")+"-"+Math.random().toString(36).slice(2,6).toUpperCase();
+  try{
+    const eh=await sha(v.email);
+    await db.collection("orders").doc(no).set({no,...v,services:selSv.slice(),payment:"Unpaid",paidAt:0,status:"Pending Review",stage:0,clientNote:"",internal:"",pos:now,createdAt:now});
+    await db.collection("queue").doc(no).set({no,who:ini(v.name),services:selSv.slice(),deadline:v.deadline,status:"Pending Review",stage:0,note:"",eh,pos:now,createdAt:now});
+    lastOrder=no;selSv=[];app.innerHTML=vOrder();
+  }catch(x){g.disabled=false;e.textContent="Could not send your request. Please try again."}
+}
+async function trackGo(){
+  tk.no=$("tn").value.trim().toUpperCase();tk.em=$("te").value.trim();
+  if(!tk.no||!tk.em){tk.res="no";render();return}
+  const q=queue.find(x=>x.no===tk.no);
+  tk.res=q&&q.eh===await sha(tk.em)?q:"no";render();
+}
+async function setStatus(id,st){
+  const u={status:st};if(st==="Completed")u.stage=6;if(st==="In Progress")u.stage=2;
+  await db.collection("orders").doc(id).update(u);await db.collection("queue").doc(id).update(u);
+}
+async function saveDetail(id){
+  const o=orders.find(x=>x.id===id),st=$("d-st").value,pay=$("d-pay").value;
+  const u={status:st,stage:st==="Completed"?6:+$("d-sg").value,payment:pay,price:Math.max(0,+$("d-pr").value||0),deadline:$("d-dl").value,clientNote:$("d-cn").value,internal:$("d-in").value};
+  u.paidAt=pay==="Paid"?(o.paidAt||Date.now()):0;
+  await db.collection("orders").doc(id).update(u);
+  await db.collection("queue").doc(id).update({status:st,stage:u.stage,deadline:u.deadline,note:u.clientNote});
+}
+async function move(id,dir){
+  const l=qlist(),i=l.findIndex(x=>x.id===id),j=i+dir;if(i<0||j<0||j>=l.length)return;
+  const a=l[i],b=l[j],pa=a.pos||a.createdAt,pb=b.pos||b.createdAt;
+  await Promise.all([a.id,b.id].map((x,k)=>{const p=k?pa:pb;return Promise.all([db.collection("orders").doc(x).update({pos:p}),db.collection("queue").doc(x).update({pos:p})])}));
+}
+function exportCsv(){
+  const r=[["Order","Date","Name","Email","Discord","Contact","Services","Brief","Deadline","Price","Payment","Status"]].concat(orders.map(o=>[o.no,new Date(o.createdAt).toISOString().slice(0,10),o.name,o.email,o.discord,o.contact,(o.services||[]).join("; "),o.brief,o.deadline,o.price||0,o.payment,o.status]));
+  const csv="\ufeff"+r.map(x=>x.map(c=>'"'+String(c==null?"":c).replace(/"/g,'""')+'"').join(",")).join("\n");
+  claude.use("downloads").then(d=>d&&d.save({filename:"revenant-orders.csv",data:csv})).catch(()=>{});
+}
+
+app.addEventListener("click",async e=>{
+  const t=e.target.closest("[data-sv],[data-chip],[data-again],#go,#tgo,[data-tab],[data-open],[data-close],[data-save],[data-set],[data-del],[data-mv],#csv");if(!t)return;
+  try{
+  if(t.dataset.sv){selSv=[t.dataset.sv];location.hash="#order"}
+  else if(t.dataset.chip){const c=t.dataset.chip;selSv=selSv.includes(c)?selSv.filter(x=>x!==c):selSv.concat(c);t.classList.toggle("on")}
+  else if(t.dataset.again!==undefined){lastOrder=null;render()}
+  else if(t.id==="go")await submitOrder();
+  else if(t.id==="tgo")await trackGo();
+  else if(t.dataset.tab){tab=t.dataset.tab;openId=null;render()}
+  else if(t.dataset.open){openId=t.dataset.open;delArm=null;render()}
+  else if(t.dataset.close!==undefined){openId=null;render()}
+  else if(t.dataset.save){await saveDetail(t.dataset.save);openId=null;render()}
+  else if(t.dataset.set){const[a,b]=t.dataset.set.split("|");await setStatus(a,b);if(openId===a){openId=null;render()}}
+  else if(t.dataset.del){const id=t.dataset.del;if(delArm===id){await db.collection("orders").doc(id).delete();await db.collection("queue").doc(id).delete();delArm=null;openId=null}else delArm=id;render()}
+  else if(t.dataset.mv){const[a,b]=t.dataset.mv.split("|");await move(a,+b)}
+  else if(t.id==="csv")exportCsv();
+  }catch(x){}
+});
+app.addEventListener("input",e=>{if(e.target.id==="fq"){F.q=e.target.value;$("tbl").innerHTML=tbl()}});
+app.addEventListener("change",async e=>{
+  if(e.target.id==="fs"){F.s=e.target.value;$("tbl").innerHTML=tbl()}
+  if(e.target.id==="tg"){target=Math.max(0,+e.target.value||0);try{await db.collection("settings").doc("target").set({amount:target})}catch(x){}render()}
+});
+addEventListener("hashchange",render);
+
+const snap=s=>s.docs.map(d=>({...d.data(),id:d.id}));
+async function init(){
+  try{
+    const u=await claude.use("user");if(u)isAdmin=(await u.isOwner())||(await u.canEdit());
+    db=await claude.use("db");
+    if(db){
+      db.collection("queue").onSnapshot(s=>{queue=snap(s);if(["queue","home"].includes(page()))render()},()=>{});
+      if(isAdmin){
+        db.collection("settings").doc("target").onSnapshot(s=>{const x=s&&s.data&&s.data();target=(x&&+x.amount)||0;if(page()==="admin"&&!typing())render()},()=>{});
+        db.collection("orders").onSnapshot(s=>{orders=snap(s);if(page()==="admin"&&!typing())render()},()=>{});
+      }
+    }
+  }catch(e){}
+  render();
+}
+render();init();
+</script>
+</body>
+</html>
